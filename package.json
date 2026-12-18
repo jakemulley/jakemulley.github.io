@@ -1,6 +1,7 @@
 {
   "name": "jakemulley.github.io",
   "version": "0.0.4",
+  "private": true,
   "description": "A static site for jakemulley.com",
   "homepage": "https://github.com/jakemulley/jakemulley.github.io#readme",
   "bugs": {
