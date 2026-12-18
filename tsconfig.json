@@ -1,8 +1,5 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "compilerOptions": {
-    "checkJs": true
-  },
-  "include": [".astro/types.d.ts", "src/**/*", "*.mjs", "oxfmt.config.ts"],
+  "include": [".astro/types.d.ts", "src/**/*", "*.ts"],
   "exclude": ["dist"]
 }
