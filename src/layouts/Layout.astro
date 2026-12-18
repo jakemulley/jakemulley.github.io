@@ -6,8 +6,18 @@ import site from '../data/site.json';
 
 import '../styles/global.css';
 
+interface Props {
+  title: string;
+  description?: string;
+}
+
 const { title, description } = Astro.props;
-const url = Astro.url.pathname;
+const isHome = Astro.url.pathname === '/';
+const pageTitle = isHome
+  ? site['site-title']
+  : `${title} | ${site['site-title']}`;
+const pageDescription = description || site['site-description'];
+const canonicalUrl = `${site['site-url']}${Astro.url.pathname}`;
 ---
 
 <!doctype html>
@@ -15,19 +25,11 @@ const url = Astro.url.pathname;
   <head>
     <meta charset="utf-8" />
 
-    {url === '/' ? (
-      <title set:html={site['site-title']} />
-    ) : (
-      <title set:html={[title, site['site-title']].join(' | ')} />
-    )}
+    <title set:html={pageTitle} />
 
     <meta name="author" content={site['site-author']} />
 
-    {description ? (
-      <meta name="description" content={description} />
-    ) : (
-      <meta name="description" content={site['site-description']} />
-    )}
+    <meta name="description" content={pageDescription} />
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
@@ -35,25 +37,14 @@ const url = Astro.url.pathname;
     <meta name="robots" content="index, follow" />
 
     <!-- Open Graph protocol (https://ogp.me) -->
-    {url === '/' ? (
-      <meta property="og:title" content={site['site-title']} />
-    ) : (
-      <meta
-        property="og:title"
-        content={[title, site['site-title']].join(' | ')}
-      />
-    )}
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:type" content="website" />
     <meta
       property="og:image"
       content={`${site['site-url']}/images/profile.jpeg`}
     />
-    <meta property="og:url" content={`${site['site-url']}${url}`} />
-    {description ? (
-      <meta property="og:description" content={description} />
-    ) : (
-      <meta property="og:description" content={site['site-description']} />
-    )}
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:locale" content="en" />
     <meta property="og:site_name" content={site['site-title']} />
 
@@ -62,7 +53,7 @@ const url = Astro.url.pathname;
     <meta name="twitter:site" content={site['site-twitter']} />
 
     <!-- Canonical links -->
-    <link rel="canonical" href={`${site['site-url']}${url}`} />
+    <link rel="canonical" href={canonicalUrl} />
 
     <!-- Favicons -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -84,7 +75,7 @@ const url = Astro.url.pathname;
         <Header />
         <main id="main" tabindex="-1">
           <slot />
-          {url === '/' ? (
+          {isHome ? (
             <>
               <h2>📝 Blog posts</h2>
               <BlogPostList />

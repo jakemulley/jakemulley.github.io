@@ -1,6 +1,13 @@
 ---
 import Layout from './Layout.astro';
 
+interface Props {
+  frontmatter: {
+    title: string;
+    date?: Date;
+  };
+}
+
 const { frontmatter } = Astro.props;
 ---
 
