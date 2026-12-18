@@ -9,13 +9,15 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  date?: Date;
 }
 
-const { title, description } = Astro.props;
+const { title, description, date } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
 const pageDescription = description || site.description;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const socialImageUrl = new URL(profile.src, Astro.site);
+const socialImageAlt = `Portrait of ${site.name}`;
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -29,6 +31,19 @@ const person = {
     '@type': 'Organization',
     name: site.employer.name,
     sameAs: site.employer.url,
+  },
+};
+const blogPosting = date && {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description: pageDescription,
+  url: canonicalUrl.href,
+  datePublished: date.toISOString(),
+  author: {
+    '@type': 'Person',
+    name: site.name,
+    url: new URL('/about/', Astro.site).href,
   },
 };
 ---
@@ -51,14 +66,21 @@ const person = {
 
     <!-- Open Graph protocol (https://ogp.me) -->
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={date ? 'article' : 'website'} />
+    {date && (
+      <meta property="article:published_time" content={date.toISOString()} />
+    )}
     <meta property="og:image" content={socialImageUrl.href} />
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta property="og:image:width" content={profile.width.toString()} />
+    <meta property="og:image:height" content={profile.height.toString()} />
     <meta property="og:url" content={canonicalUrl.href} />
     <meta property="og:description" content={pageDescription} />
-    <meta property="og:locale" content="en" />
+    <meta property="og:locale" content="en_GB" />
     <meta property="og:site_name" content={site.name} />
 
     <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
 
     <!-- Canonical links -->
     <link rel="canonical" href={canonicalUrl} />
@@ -92,5 +114,11 @@ const person = {
       type="application/ld+json"
       set:html={JSON.stringify(person).replace(/</g, '\\u003c')}
     />
+    {blogPosting && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(blogPosting).replace(/</g, '\\u003c')}
+      />
+    )}
   </body>
 </html>

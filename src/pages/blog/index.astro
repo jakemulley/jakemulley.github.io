@@ -1,8 +1,12 @@
 ---
 import BlogPostList from '../../components/BlogPostList.astro';
+import site from '../../data/site.ts';
 import PageLayout from '../../layouts/Page.astro';
 ---
 
-<PageLayout title="Blog posts">
+<PageLayout
+  title="Blog posts"
+  description={`Technical writing and security research by ${site.name}, including responsibly disclosed software vulnerabilities.`}
+>
   <BlogPostList />
 </PageLayout>
