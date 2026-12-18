@@ -4,19 +4,22 @@ updates:
     directory: '/'
     schedule:
       interval: 'monthly'
-    reviewers:
-      - 'jakemulley'
+    versioning-strategy: 'increase'
     groups:
       npm:
         patterns:
           - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:
       interval: 'monthly'
-    reviewers:
-      - 'jakemulley'
     groups:
       github-actions:
         patterns:
           - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
