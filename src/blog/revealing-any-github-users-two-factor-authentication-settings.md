@@ -44,7 +44,7 @@ If I wasn't affiliated to the organisation and had 2FA off, it would show the fo
 
 <div class="max-w-[260.5px]">
 
-![A screenshot of a GitHub user panel, showing that I had two-factor security enabled whilst part of an organisation](../assets/gh-vulnerability-2fa-disabled.png)
+![GitHub user panel showing two-factor security disabled](../assets/gh-vulnerability-2fa-disabled.png)
 
 </div>
 

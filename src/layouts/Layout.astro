@@ -73,13 +73,13 @@ const person = {
     <a
       href="#main"
       id="skip-link"
-      class="absolute m-0 block h-px w-px overflow-hidden whitespace-nowrap underline focus:absolute focus:z-10 focus:h-auto focus:w-auto focus:overflow-visible"
+      class="sr-only rounded bg-white text-slate-900 underline focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:p-2 focus:outline-2 focus:outline-offset-2 focus:outline-slate-900 dark:bg-slate-900 dark:text-white dark:focus:outline-white"
     >
       Skip to main content
     </a>
 
     <div class="mx-auto max-w-2xl p-8">
-      <div class="prose max-w-none prose-slate lg:prose-lg dark:prose-invert prose-a:border-2 prose-a:border-transparent prose-a:underline prose-a:decoration-valencia-500 prose-a:decoration-2 prose-a:underline-offset-2 prose-a:hover:border-valencia-500 prose-a:hover:bg-valencia-500 prose-a:hover:text-white prose-img:rounded-md lg:prose-img:rounded-lg">
+      <div class="prose max-w-none prose-slate lg:prose-lg dark:prose-invert prose-headings:wrap-anywhere prose-a:border-2 prose-a:border-transparent prose-a:underline prose-a:decoration-valencia-500 prose-a:decoration-2 prose-a:underline-offset-2 prose-a:hover:border-valencia-500 prose-a:hover:bg-valencia-500 prose-a:hover:text-white prose-img:rounded-md lg:prose-img:rounded-lg">
         <Header />
         <main id="main" tabindex="-1">
           <slot />

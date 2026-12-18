@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import profile from '../assets/profile.jpeg';
 import site from '../data/site.ts';
 
+const pathname = Astro.url.pathname;
 const links = [
   {
     title: 'Home',
@@ -29,17 +30,24 @@ const links = [
       densities={[1, 2]}
       loading="eager"
       class="w-24 rounded-full"
-      alt={`${site.name}'s headshot`}
+      alt=""
     />
-    <span class="sr-only">{site.name}</span>
+    <span class="sr-only">{site.name}, home</span>
   </a>
-  <nav>
+  <nav aria-label="Primary">
     <ul class="flex space-x-2">
       {links.map((link) => (
         <li>
           <a
             href={link.url}
-            class="border-2 border-transparent font-medium text-(--tw-prose-links) underline decoration-valencia-500 decoration-2 underline-offset-2 hover:border-valencia-500 hover:bg-valencia-500 hover:text-white"
+            aria-current={
+              pathname === link.url
+                ? 'page'
+                : link.url !== '/' && pathname.startsWith(link.url)
+                  ? 'location'
+                  : undefined
+            }
+            class="border-2 border-transparent font-medium text-(--tw-prose-links) underline decoration-valencia-500 decoration-2 underline-offset-2 hover:border-valencia-500 hover:bg-valencia-500 hover:text-white aria-[current]:decoration-4"
           >
             {link.title}
           </a>
