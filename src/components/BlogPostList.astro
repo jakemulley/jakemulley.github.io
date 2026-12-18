@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 
+import FormattedDate from './FormattedDate.astro';
+
 const allPosts = await getCollection('blog');
 allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
@@ -9,14 +11,7 @@ allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
   {allPosts.map((post) => (
     <li>
       <a href={`/blog/${post.id}/`}>{post.data.title}</a> on{' '}
-      <time datetime={post.data.date.toISOString()}>
-        {post.data.date.toLocaleDateString('en-GB', {
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
-          timeZone: 'UTC',
-        })}
-      </time>
+      <FormattedDate date={post.data.date} />
     </li>
   ))}
 </ol>
