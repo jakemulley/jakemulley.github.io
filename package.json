@@ -33,6 +33,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@types/node": "26.6.12",
+    "favicons": "7.3.1",
     "oxfmt": "0.83.0",
     "typescript": "6.0.3"
   },
