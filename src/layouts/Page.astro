@@ -2,29 +2,27 @@
 import Layout from './Layout.astro';
 
 interface Props {
-  frontmatter: {
-    title: string;
-    date?: Date;
-  };
+  title: string;
+  description?: string;
+  date?: Date;
 }
 
-const { frontmatter } = Astro.props;
+const { title, description, date } = Astro.props;
 ---
 
-<Layout title={frontmatter.title}>
+<Layout {title} {description}>
   <article>
     <header>
-      <h1 set:html={frontmatter.title} />
-      {!frontmatter.date ? (
-        ''
-      ) : (
+      <h1>{title}</h1>
+      {date && (
         <p>
           Published on{' '}
-          <time datetime={frontmatter.date.toISOString()}>
-            {frontmatter.date.toLocaleString('en-GB', {
+          <time datetime={date.toISOString()}>
+            {date.toLocaleDateString('en-GB', {
               year: 'numeric',
               month: 'long',
               day: 'numeric',
+              timeZone: 'UTC',
             })}
           </time>
         </p>
@@ -32,4 +30,8 @@ const { frontmatter } = Astro.props;
     </header>
     <slot />
   </article>
+  <hr />
+  <nav>
+    <a href="/">&larr; Back home</a>
+  </nav>
 </Layout>

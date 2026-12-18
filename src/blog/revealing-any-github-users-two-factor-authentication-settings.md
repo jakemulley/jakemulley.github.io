@@ -1,5 +1,6 @@
 ---
 title: Revealing any GitHub user's two-factor authentication settings
+description: How an authorization flaw in GitHub Enterprise exposed any GitHub user's two-factor authentication status, and how GitHub resolved it.
 date: 2021-08-15
 ---
 
@@ -19,7 +20,11 @@ If you've had a GitHub Enterprise account for a long time and you want to enforc
 
 GitHub helps you do this by showing each organisation members 2FA status, like this:
 
-<img src="/images/gh-vulnerability-2fa-enabled.png" srcset="/images/gh-vulnerability-2fa-enabled.png 2x" alt="A screenshot of a GitHub user panel, showing that I had two-factor security enabled whilst part of an organisation">
+<div class="max-w-[260.5px]">
+
+![A screenshot of a GitHub user panel, showing that I had two-factor security enabled whilst part of an organisation](../assets/gh-vulnerability-2fa-enabled.png)
+
+</div>
 
 Whilst this is appropriate and useful within your own organisation, this is where the vulnerability lies: this particular page didn't check if you had permission to view 2FA details about the user you're viewing.
 
@@ -37,7 +42,11 @@ https://github.com/enterprises/fake-enterprise/outside_collaborator/jakemulley
 
 If I wasn't affiliated to the organisation and had 2FA off, it would show the following:
 
-<img src="/images/gh-vulnerability-2fa-disabled.png" srcset="/images/gh-vulnerability-2fa-disabled.png 2x" alt="A screenshot of a GitHub user panel, showing that I had two-factor security enabled whilst part of an organisation">
+<div class="max-w-[260.5px]">
+
+![A screenshot of a GitHub user panel, showing that I had two-factor security enabled whilst part of an organisation](../assets/gh-vulnerability-2fa-disabled.png)
+
+</div>
 
 I _responsibly_ validated this by using my [partner's](http://thatscotdatasci.com) GitHub username, with his permission, as an example.
 

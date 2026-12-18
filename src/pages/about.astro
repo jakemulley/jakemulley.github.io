@@ -1,0 +1,92 @@
+---
+import site from '../data/site.ts';
+import PageLayout from '../layouts/Page.astro';
+
+const workHistory = [
+  {
+    name: site.employer.name,
+    url: site.employer.url,
+    dates: 'Feb 2024 – present',
+  },
+  {
+    name: 'Ministry of Justice',
+    url: 'https://www.gov.uk/government/organisations/ministry-of-justice',
+    dates: 'Aug 2020 – Feb 2024',
+  },
+  {
+    name: 'Ministry of Housing, Communities and Local Government',
+    url: 'https://www.gov.uk/government/organisations/ministry-of-housing-communities-and-local-government',
+    dates: 'Mar 2019 – Aug 2020',
+  },
+  {
+    name: 'UK Parliament',
+    url: 'https://www.parliament.uk',
+    dates: 'Oct 2016 – Mar 2019',
+  },
+  {
+    name: 'GOLIN',
+    url: 'https://golin.com',
+    dates: 'Dec 2014 – Oct 2016',
+  },
+  {
+    name: 'Hickup',
+    url: 'https://www.mobilemarketingmagazine.com/showpad-launches-experience-following-acquisition-of-hickup',
+    dates: 'Mar 2014 – Sep 2014',
+  },
+  {
+    name: 'Mindwork Labs',
+    url: 'https://techcrunch.com/2012/11/28/mindwork-labs/',
+    dates: 'Dec 2012 – Jul 2013',
+  },
+  {
+    name: 'Premier Content Links',
+    url: 'https://techcrunch.com/2012/11/28/mindwork-labs/',
+    dates: 'Nov 2012 – Dec 2012',
+  },
+];
+---
+
+<PageLayout title="About me">
+  <p>
+    👋 Hello! I’m {site.name}. I’m a hands-on technical leader, software
+    engineer, and technical architect.
+  </p>
+  <p>
+    I have over 13 years experience working within the public and private
+    sectors, as well as with agencies, startups and charities.
+  </p>
+  <p>
+    I’m currently a <strong>{site.role}</strong> at{' '}
+    <a href={site.employer.url}>{site.employer.name}</a>.
+  </p>
+  <p>
+    Some of my work is open source on{' '}
+    <a href={site.socialLinks.GitHub}>GitHub</a>, and{' '}
+    <a href="https://github.com/jakemulley-px">some of it isn’t</a>.
+  </p>
+  <hr />
+  <h2 id="work-experience">Work experience</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Organisation</th>
+        <th>Dates</th>
+      </tr>
+    </thead>
+    <tbody>
+      {workHistory.map(({ name, url, dates }) => (
+        <tr>
+          <td>
+            <a href={url}>{name}</a>
+          </td>
+          <td>{dates}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <h3 id="want-to-know-more">Want to know more?</h3>
+  <p>
+    <a href={`mailto:${site.email}`}>Send me an email and ask for my CV</a>. If
+    you’ve a role in mind, please include salary details.
+  </p>
+</PageLayout>

@@ -1,12 +1,8 @@
 ---
 import BlogPostList from '../../components/BlogPostList.astro';
 import PageLayout from '../../layouts/Page.astro';
-
-const frontmatter = {
-  title: 'Blog posts',
-};
 ---
 
-<PageLayout {frontmatter}>
+<PageLayout title="Blog posts">
   <BlogPostList />
 </PageLayout>

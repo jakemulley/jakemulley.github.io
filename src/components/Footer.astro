@@ -1,15 +1,15 @@
 ---
-import site from '../data/site.json';
+import site from '../data/site.ts';
 import { commitHash } from '../utils/helpers.ts';
+
+const siteUrl = new URL('/', Astro.site);
 ---
 
 <hr />
 <footer class="w-full">
   <h2>🙌 Thanks for stopping by</h2>
   <p>
-    You're viewing{' '}
-    <a href={site['site-url']}>{site['site-url'].replace('https://', '')}</a> at
-    commit{' '}
+    You're viewing <a href={siteUrl}>{siteUrl.host}</a> at commit{' '}
     <a
       href=`https://github.com/jakemulley/jakemulley.github.io/commit/${commitHash}`
     >
@@ -19,9 +19,11 @@ import { commitHash } from '../utils/helpers.ts';
   </p>
   <p>
     You can also find me on{' '}
-    <a href="https://linkedin.com/in/jakemulley">LinkedIn</a>,{' '}
-    <a href="https://github.com/jakemulley">GitHub</a>,{' '}
-    <a href="https://mastodon.social/@jsm">Mastodon</a>, or{' '}
-    <a href="mailto:me@jakemulley.com">via email</a>.
+    {Object.entries(site.socialLinks).map(([label, href]) => (
+      <>
+        <a {href}>{label}</a>,{' '}
+      </>
+    ))}
+    or <a href={`mailto:${site.email}`}>via email</a>.
   </p>
 </footer>

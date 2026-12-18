@@ -1,24 +1,36 @@
 ---
-import BlogPostList from '../components/BlogPostList.astro';
+import profile from '../assets/profile.jpeg';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import site from '../data/site.json';
+import site from '../data/site.ts';
 
 import '../styles/global.css';
 
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
 }
 
 const { title, description } = Astro.props;
-const isHome = Astro.url.pathname === '/';
-const pageTitle = isHome
-  ? site['site-title']
-  : `${title} | ${site['site-title']}`;
-const pageDescription = description || site['site-description'];
+const pageTitle = title ? `${title} | ${site.name}` : site.name;
+const pageDescription = description || site.description;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
-const socialImageUrl = new URL('/images/profile.jpeg', Astro.site);
+const socialImageUrl = new URL(profile.src, Astro.site);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: Astro.site?.href,
+  image: socialImageUrl.href,
+  email: `mailto:${site.email}`,
+  sameAs: Object.values(site.socialLinks),
+  jobTitle: site.role,
+  worksFor: {
+    '@type': 'Organization',
+    name: site.employer.name,
+    sameAs: site.employer.url,
+  },
+};
 ---
 
 <!doctype html>
@@ -28,7 +40,7 @@ const socialImageUrl = new URL('/images/profile.jpeg', Astro.site);
 
     <title>{pageTitle}</title>
 
-    <meta name="author" content={site['site-author']} />
+    <meta name="author" content={site.name} />
 
     <meta name="description" content={pageDescription} />
 
@@ -44,11 +56,9 @@ const socialImageUrl = new URL('/images/profile.jpeg', Astro.site);
     <meta property="og:url" content={canonicalUrl.href} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:locale" content="en" />
-    <meta property="og:site_name" content={site['site-title']} />
+    <meta property="og:site_name" content={site.name} />
 
-    <!-- Twitter Card (https://developer.twitter.com/en/docs/twitter-for-websites/cards/guides/getting-started) -->
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:site" content={site['site-twitter']} />
 
     <!-- Canonical links -->
     <link rel="canonical" href={canonicalUrl} />
@@ -73,44 +83,14 @@ const socialImageUrl = new URL('/images/profile.jpeg', Astro.site);
         <Header />
         <main id="main" tabindex="-1">
           <slot />
-          {isHome ? (
-            <>
-              <h2>📝 Blog posts</h2>
-              <BlogPostList />
-            </>
-          ) : (
-            <>
-              <hr />
-              <nav>
-                <a href="/">&larr; Back home</a>
-              </nav>
-            </>
-          )}
         </main>
         <Footer />
       </div>
     </div>
 
-    <script type="application/ld+json">
-      {
-        "@context": "http://schema.org/",
-        "@type": "Person",
-        "name": "Jake Mulley",
-        "url": "https://jakemulley.com/",
-        "image": "https://jakemulley.com/images/profile.jpeg",
-        "email": "mailto:me@jakemulley.com",
-        "sameAs": [
-          "https://twitter.com/carboia",
-          "https://linkedin.com/in/jakemulley",
-          "https://github.com/jakemulley"
-        ],
-        "jobTitle": "Principal Technical Architect",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Ministry of Justice",
-          "sameAs": "https://www.gov.uk/government/organisations/ministry-of-justice"
-        }
-      }
-    </script>
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(person).replace(/</g, '\\u003c')}
+    />
   </body>
 </html>

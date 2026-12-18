@@ -1,0 +1,38 @@
+---
+import BlogPostList from '../components/BlogPostList.astro';
+import site from '../data/site.ts';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <article>
+    <header>
+      <h1>
+        👋 Hello! I'm{' '}
+        <a href="/" class="font-bold">
+          {site.name}
+        </a>
+        .
+      </h1>
+    </header>
+    <p>
+      I’m currently a <strong>{site.role}</strong> at{' '}
+      <a href={site.employer.url}>{site.employer.name}</a>, a{' '}
+      <a href="https://www.physicsx.ai/newsroom/physicsx-raises-135m-series-b-to-usher-in-a-new-era-of-ai-native-engineering-and-manufacturing">
+        series B startup
+      </a>{' '}
+      that is accelerating industrial innovation with AI.
+    </p>
+    <p>
+      Before joining {site.employer.name} in February 2024, I spent 12 years as
+      a platform engineer and technical architect in UK government, and as a
+      full-stack engineer at software-as-a-service companies, digital agencies,
+      and more.
+    </p>
+    <p>
+      <a href="/about/">Read more about me →</a>
+    </p>
+  </article>
+  <h2>📝 Blog posts</h2>
+  <BlogPostList />
+</Layout>

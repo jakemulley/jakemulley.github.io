@@ -1,4 +1,9 @@
 ---
+import { Image } from 'astro:assets';
+
+import profile from '../assets/profile.jpeg';
+import site from '../data/site.ts';
+
 const links = [
   {
     title: 'Home',
@@ -17,14 +22,16 @@ const links = [
 
 <header class="not-prose space-y-2">
   <a href="/" class="inline-flex">
-    <img
-      src="/images/profile.jpeg"
-      width="96"
-      height="96"
+    <Image
+      src={profile}
+      width={96}
+      height={96}
+      densities={[1, 2]}
+      loading="eager"
       class="w-24 rounded-full"
-      alt="Jake Mulley's headshot"
+      alt={`${site.name}'s headshot`}
     />
-    <span class="sr-only">Jake Mulley</span>
+    <span class="sr-only">{site.name}</span>
   </a>
   <nav>
     <ul class="flex space-x-2">
