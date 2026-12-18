@@ -7,4 +7,4 @@ I'm currently a **Principal Cloud Engineer** at [PhysicsX](https://www.physicsx.
 
 Before joining PhysicsX in February 2024, I spent 12 years as a platform engineer and technical architect in UK government, and as a full-stack engineer at software-as-a-service companies, digital agencies, and more.
 
-[Read more about me &rarr;](/about)
+[Read more about me &rarr;](/about/)
