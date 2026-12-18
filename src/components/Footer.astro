@@ -5,10 +5,11 @@ import { commitHash } from '../utils/helpers.ts';
 const siteUrl = new URL('/', Astro.site);
 ---
 
-<hr />
 <footer class="w-full">
-  <h2>🙌 Thanks for stopping by</h2>
-  <p>
+  <h2 class="mt-12 mb-6 text-2xl/8 font-bold wrap-anywhere text-slate-900 lg:mt-14 lg:mb-8 lg:text-3xl/10 dark:text-white">
+    🙌 Thanks for stopping by
+  </h2>
+  <p class="mb-5 lg:mb-6">
     You're viewing <a href={siteUrl}>{siteUrl.host}</a> at commit{' '}
     <a
       href=`https://github.com/jakemulley/jakemulley.github.io/commit/${commitHash}`
@@ -17,7 +18,7 @@ const siteUrl = new URL('/', Astro.site);
     </a>
     .
   </p>
-  <p>
+  <p class="my-5 lg:my-6">
     You can also find me on{' '}
     {Object.entries(site.socialLinks).map(([label, href]) => (
       <>
@@ -27,3 +28,11 @@ const siteUrl = new URL('/', Astro.site);
     or <a href={`mailto:${site.email}`}>via email</a>.
   </p>
 </footer>
+
+<style>
+  @reference '../styles/global.css';
+
+  a {
+    @apply border-2 border-transparent font-medium text-slate-900 underline decoration-valencia-500 decoration-2 underline-offset-2 hover:border-valencia-500 hover:bg-valencia-500 hover:text-white dark:text-white;
+  }
+</style>

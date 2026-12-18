@@ -9,10 +9,10 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
-  date?: Date;
+  type?: 'website' | 'article';
 }
 
-const { title, description, date } = Astro.props;
+const { title, description, type = 'website' } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
 const pageDescription = description || site.description;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
@@ -31,19 +31,6 @@ const person = {
     '@type': 'Organization',
     name: site.employer.name,
     sameAs: site.employer.url,
-  },
-};
-const blogPosting = date && {
-  '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: title,
-  description: pageDescription,
-  url: canonicalUrl.href,
-  datePublished: date.toISOString(),
-  author: {
-    '@type': 'Person',
-    name: site.name,
-    url: new URL('/about/', Astro.site).href,
   },
 };
 ---
@@ -66,10 +53,7 @@ const blogPosting = date && {
 
     <!-- Open Graph protocol (https://ogp.me) -->
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:type" content={date ? 'article' : 'website'} />
-    {date && (
-      <meta property="article:published_time" content={date.toISOString()} />
-    )}
+    <meta property="og:type" content={type} />
     <meta property="og:image" content={socialImageUrl.href} />
     <meta property="og:image:alt" content={socialImageAlt} />
     <meta property="og:image:width" content={profile.width.toString()} />
@@ -90,6 +74,7 @@ const blogPosting = date && {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <slot name="head" />
   </head>
   <body class="bg-white antialiased dark:bg-slate-900">
     <a
@@ -100,25 +85,23 @@ const blogPosting = date && {
       Skip to main content
     </a>
 
-    <div class="mx-auto max-w-2xl p-8">
-      <div class="prose max-w-none prose-slate lg:prose-lg dark:prose-invert prose-headings:wrap-anywhere prose-a:border-2 prose-a:border-transparent prose-a:underline prose-a:decoration-valencia-500 prose-a:decoration-2 prose-a:underline-offset-2 prose-a:hover:border-valencia-500 prose-a:hover:bg-valencia-500 prose-a:hover:text-white prose-img:rounded-md lg:prose-img:rounded-lg">
-        <Header />
-        <main id="main" tabindex="-1">
-          <slot />
-        </main>
-        <Footer />
-      </div>
+    <div class="mx-auto max-w-2xl p-8 text-base/7 text-slate-700 lg:text-lg/8 dark:text-slate-300">
+      <Header />
+      <hr class="my-12 border-slate-200 lg:my-14 dark:border-slate-700" />
+      <main
+        id="main"
+        tabindex="-1"
+        class="prose max-w-none prose-slate lg:prose-lg dark:prose-invert prose-headings:wrap-anywhere prose-a:border-2 prose-a:border-transparent prose-a:underline prose-a:decoration-valencia-500 prose-a:decoration-2 prose-a:underline-offset-2 prose-a:hover:border-valencia-500 prose-a:hover:bg-valencia-500 prose-a:hover:text-white prose-img:rounded-md lg:prose-img:rounded-lg"
+      >
+        <slot />
+      </main>
+      <hr class="my-12 border-slate-200 lg:my-14 dark:border-slate-700" />
+      <Footer />
     </div>
 
     <script
       type="application/ld+json"
       set:html={JSON.stringify(person).replace(/</g, '\\u003c')}
     />
-    {blogPosting && (
-      <script
-        type="application/ld+json"
-        set:html={JSON.stringify(blogPosting).replace(/</g, '\\u003c')}
-      />
-    )}
   </body>
 </html>

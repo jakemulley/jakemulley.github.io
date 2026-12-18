@@ -21,7 +21,7 @@ const links = [
 ];
 ---
 
-<header class="not-prose space-y-2">
+<header class="space-y-2">
   <a href="/" class="inline-flex">
     <Image
       src={profile}
@@ -47,7 +47,7 @@ const links = [
                   ? 'location'
                   : undefined
             }
-            class="border-2 border-transparent font-medium text-(--tw-prose-links) underline decoration-valencia-500 decoration-2 underline-offset-2 hover:border-valencia-500 hover:bg-valencia-500 hover:text-white aria-[current]:decoration-4"
+            class="border-2 border-transparent font-medium text-slate-900 underline decoration-valencia-500 decoration-2 underline-offset-2 hover:border-valencia-500 hover:bg-valencia-500 hover:text-white aria-[current]:decoration-4 dark:text-white"
           >
             {link.title}
           </a>
@@ -56,4 +56,3 @@ const links = [
     </ul>
   </nav>
 </header>
-<hr />

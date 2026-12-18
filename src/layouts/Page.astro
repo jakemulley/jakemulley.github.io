@@ -1,28 +1,19 @@
 ---
-import FormattedDate from '../components/FormattedDate.astro';
 import Layout from './Layout.astro';
 
 interface Props {
   title: string;
   description?: string;
-  date?: Date;
 }
 
-const { title, description, date } = Astro.props;
+const { title, description } = Astro.props;
 ---
 
-<Layout {title} {description} {date}>
-  <article>
-    <header>
-      <h1>{title}</h1>
-      {date && (
-        <p>
-          Published on <FormattedDate {date} />
-        </p>
-      )}
-    </header>
-    <slot />
-  </article>
+<Layout {title} {description}>
+  <header>
+    <h1>{title}</h1>
+  </header>
+  <slot />
   <hr />
   <nav aria-label="Back">
     <a href="/">&larr; Back home</a>

@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+import FormattedDate from '../components/FormattedDate.astro';
+import site from '../data/site.ts';
+import Layout from './Layout.astro';
+
+type Props = CollectionEntry<'blog'>['data'];
+
+const { title, description, date } = Astro.props;
+const blogPosting = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description: description || site.description,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  datePublished: date.toISOString(),
+  author: {
+    '@type': 'Person',
+    name: site.name,
+    url: new URL('/about/', Astro.site).href,
+  },
+};
+---
+
+<Layout {title} {description} type="article">
+  <Fragment slot="head">
+    <meta property="article:published_time" content={date.toISOString()} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(blogPosting).replace(/</g, '\\u003c')}
+    />
+  </Fragment>
+  <article>
+    <header>
+      <h1>{title}</h1>
+      <p>
+        Published on <FormattedDate {date} />
+      </p>
+    </header>
+    <slot />
+  </article>
+  <hr />
+  <nav aria-label="Back">
+    <a href="/">&larr; Back home</a>
+  </nav>
+</Layout>
