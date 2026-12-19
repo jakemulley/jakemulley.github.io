@@ -9,6 +9,7 @@ export default {
   name,
   role,
   employer,
+  yearsExperience: new Date().getUTCFullYear() - 2012,
   description: `${name} is a ${role} at ${employer.name}, and a hands-on technical leader, software engineer, and technical architect.`,
   email: 'me@jakemulley.com',
   socialLinks: {
