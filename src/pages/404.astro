@@ -1,0 +1,34 @@
+---
+import site from '../data/site.ts';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Page not found"
+  description="This page may have moved, or the link may be incorrect. Find your way back to Jake Mulley’s homepage, blog, or About page."
+  noindex
+>
+  <h1>404: Page not found</h1>
+  <p>This page may have moved, or the link may be incorrect.</p>
+  <p>Here are a few places you can go instead:</p>
+  <ul>
+    <li>
+      <a href="/">Home</a> for a quick introduction.
+    </li>
+    <li>
+      <a href="/blog/">Blog</a> for things I’ve written.
+    </li>
+    <li>
+      <a href="/about/">About me</a> for my background and contact details.
+    </li>
+  </ul>
+  <p>
+    Found a broken link?{' '}
+    <a
+      href={`mailto:${site.email}?subject=Broken%20link%20on%20jakemulley.com`}
+    >
+      Let me know
+    </a>
+    .
+  </p>
+</Layout>

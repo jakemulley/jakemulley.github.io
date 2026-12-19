@@ -10,9 +10,10 @@ interface Props {
   title?: string;
   description?: string;
   type?: 'website' | 'article';
+  noindex?: boolean;
 }
 
-const { title, description, type = 'website' } = Astro.props;
+const { title, description, type = 'website', noindex = false } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : site.name;
 const pageDescription = description || site.description;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
@@ -49,7 +50,10 @@ const person = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <!-- SEO -->
-    <meta name="robots" content="index, follow" />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow'}
+    />
 
     <!-- Open Graph protocol (https://ogp.me) -->
     <meta property="og:title" content={pageTitle} />
