@@ -7,27 +7,17 @@ import Layout from '../layouts/Layout.astro';
 <Layout>
   <article>
     <header>
-      <h1>
-        👋 Hello! I'm{' '}
-        <a href="/" class="font-bold">
-          {site.name}
-        </a>
-        .
-      </h1>
+      <h1 class="text-balance">👋 Hi, I’m {site.name}.</h1>
     </header>
     <p>
-      I’m currently a <strong>{site.role}</strong> at{' '}
-      <a href={site.employer.url}>{site.employer.name}</a>, a{' '}
-      <a href="https://www.physicsx.ai/newsroom/physicsx-raises-135m-series-b-to-usher-in-a-new-era-of-ai-native-engineering-and-manufacturing">
-        series B startup
-      </a>{' '}
-      that is accelerating industrial innovation with AI.
+      I’m <strong>{site.role}</strong> at{' '}
+      <a href={site.employer.url}>{site.employer.name}</a>.
     </p>
     <p>
-      I have {site.yearsExperience} years’ experience as a platform engineer and
-      technical architect in UK government, and as a full-stack engineer at
-      software-as-a-service companies, digital agencies, and more. I joined{' '}
-      {site.employer.name} in February 2024.
+      My background spans cloud and platform engineering, software development,
+      and technical architecture. I have {site.yearsExperience} years’
+      experience across UK government, software-as-a-service companies, and
+      digital agencies.
     </p>
     <p>
       <a href="/about/">Read more about me →</a>

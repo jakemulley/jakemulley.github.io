@@ -1,5 +1,5 @@
 const name = 'Jake Mulley';
-const role = 'Principal Cloud Engineer';
+const role = 'Global Head of Cloud';
 const employer = {
   name: 'PhysicsX',
   url: 'https://www.physicsx.ai',
@@ -10,7 +10,7 @@ export default {
   role,
   employer,
   yearsExperience: new Date().getUTCFullYear() - 2012,
-  description: `${name} is a ${role} at ${employer.name}, and a hands-on technical leader, software engineer, and technical architect.`,
+  description: `${name} is ${role} at ${employer.name}, and a hands-on technical leader, software engineer, and technical architect.`,
   email: 'me@jakemulley.com',
   socialLinks: {
     LinkedIn: 'https://linkedin.com/in/jakemulley',
