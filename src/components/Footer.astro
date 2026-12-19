@@ -3,22 +3,11 @@ import site from '../data/site.ts';
 import { commitHash } from '../utils/helpers.ts';
 
 const siteUrl = new URL('/', Astro.site);
+const sourceUrl = 'https://github.com/jakemulley/jakemulley.github.io';
 ---
 
-<footer class="w-full">
-  <h2 class="mt-12 mb-6 text-2xl/8 font-bold wrap-anywhere text-slate-900 lg:mt-14 lg:mb-8 lg:text-3xl/10 dark:text-white">
-    🙌 Thanks for stopping by
-  </h2>
-  <p class="mb-5 lg:mb-6">
-    You're viewing <a href={siteUrl}>{siteUrl.host}</a> at commit{' '}
-    <a
-      href=`https://github.com/jakemulley/jakemulley.github.io/commit/${commitHash}`
-    >
-      {commitHash}
-    </a>
-    .
-  </p>
-  <p class="my-5 lg:my-6">
+<footer class="w-full space-y-3">
+  <p>
     You can also find me on{' '}
     {Object.entries(site.socialLinks).map(([label, href]) => (
       <>
@@ -26,6 +15,16 @@ const siteUrl = new URL('/', Astro.site);
       </>
     ))}
     or <a href={`mailto:${site.email}`}>via email</a>.
+  </p>
+  <p class="text-sm text-slate-500 dark:text-slate-400">
+    You’re viewing <a href={siteUrl}>{siteUrl.host}</a>
+    {commitHash && (
+      <>
+        {' '}
+        at commit <a href={`${sourceUrl}/commit/${commitHash}`}>{commitHash}</a>
+      </>
+    )}
+    .
   </p>
 </footer>
 

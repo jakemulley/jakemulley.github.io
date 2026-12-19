@@ -3,6 +3,8 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
+  --font-sans: system-ui, sans-serif;
+
   --color-valencia-50: #f7cfd3;
   --color-valencia-100: #f3bec3;
   --color-valencia-200: #ed9ba3;
@@ -26,6 +28,11 @@
   color utility to any element that depends on these defaults.
 */
 @layer base {
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
   *,
   ::after,
   ::before,

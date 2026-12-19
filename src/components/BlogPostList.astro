@@ -7,11 +7,16 @@ const allPosts = await getCollection('blog');
 allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
 
-<ol reversed>
+<ul class="list-none space-y-8 pl-0">
   {allPosts.map((post) => (
-    <li>
-      <a href={`/blog/${post.id}/`}>{post.data.title}</a> on{' '}
-      <FormattedDate date={post.data.date} />
+    <li class="pl-0">
+      <a href={`/blog/${post.id}/`} class="font-semibold">
+        {post.data.title}
+      </a>
+      <p class="my-2 text-sm text-slate-500 dark:text-slate-400">
+        <FormattedDate date={post.data.date} />
+      </p>
+      {post.data.description && <p class="my-2">{post.data.description}</p>}
     </li>
   ))}
-</ol>
+</ul>
