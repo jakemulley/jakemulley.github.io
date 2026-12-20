@@ -6,8 +6,8 @@ const siteUrl = new URL('/', Astro.site);
 const sourceUrl = 'https://github.com/jakemulley/jakemulley.github.io';
 ---
 
-<footer class="w-full space-y-3">
-  <p>
+<footer class="border-t border-rule pt-5 pb-4">
+  <p class="mb-3 text-sm/[1.65]">
     You can also find me on{' '}
     {Object.entries(site.socialLinks).map(([label, href]) => (
       <>
@@ -16,7 +16,7 @@ const sourceUrl = 'https://github.com/jakemulley/jakemulley.github.io';
     ))}
     or <a href={`mailto:${site.email}`}>via email</a>.
   </p>
-  <p class="text-sm text-slate-500 dark:text-slate-400">
+  <p class="m-0 max-w-none font-mono text-[11px] text-quiet [&_a]:text-inherit [&_a]:hover:text-accent-hover">
     You’re viewing <a href={siteUrl}>{siteUrl.host}</a>
     {commitHash && (
       <>
@@ -27,11 +27,3 @@ const sourceUrl = 'https://github.com/jakemulley/jakemulley.github.io';
     .
   </p>
 </footer>
-
-<style>
-  @reference '../styles/global.css';
-
-  a {
-    @apply border-2 border-transparent font-medium text-slate-900 underline decoration-valencia-500 decoration-2 underline-offset-2 hover:border-valencia-500 hover:bg-valencia-500 hover:text-white dark:text-white;
-  }
-</style>

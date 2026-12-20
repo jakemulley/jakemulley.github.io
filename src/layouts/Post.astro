@@ -32,16 +32,20 @@ const blogPosting = {
     />
   </Fragment>
   <article>
-    <header>
+    <header class="mb-8">
       <h1>{title}</h1>
-      <p>
+      <p class="m-0 font-mono text-xs/normal text-quiet">
         Published on <FormattedDate {date} />
       </p>
     </header>
-    <slot />
+    <div class="prose prose-copper">
+      <slot />
+    </div>
   </article>
-  <hr />
-  <nav aria-label="Back">
+  <nav
+    class="mt-8 border-t border-rule pt-6 font-mono text-label"
+    aria-label="Back"
+  >
     <a href="/">&larr; Back home</a>
   </nav>
 </Layout>

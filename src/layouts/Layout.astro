@@ -80,26 +80,27 @@ const person = {
     <link rel="manifest" href="/manifest.webmanifest" />
     <slot name="head" />
   </head>
-  <body class="bg-white antialiased dark:bg-slate-900">
+  <body class="antialiased">
     <a
       href="#main"
       id="skip-link"
-      class="sr-only rounded bg-white text-slate-900 underline focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:p-2 focus:outline-2 focus:outline-offset-2 focus:outline-slate-900 dark:bg-slate-900 dark:text-white dark:focus:outline-white"
+      class="absolute top-2 left-2 z-10 -translate-y-[200%] bg-paper p-2 focus:translate-y-0"
     >
       Skip to main content
     </a>
 
-    <div class="mx-auto max-w-2xl p-8 text-base/7 text-slate-700 lg:text-lg/8 dark:text-slate-300">
+    <div class="mx-auto max-w-site px-8 max-compact:px-6 max-small:px-5">
       <Header />
-      <hr class="my-12 border-slate-200 lg:my-14 dark:border-slate-700" />
       <main
         id="main"
         tabindex="-1"
-        class="prose max-w-none prose-slate lg:prose-lg dark:prose-invert prose-headings:wrap-anywhere prose-a:border-2 prose-a:border-transparent prose-a:underline prose-a:decoration-valencia-500 prose-a:decoration-2 prose-a:underline-offset-2 prose-a:hover:border-valencia-500 prose-a:hover:bg-valencia-500 prose-a:hover:text-white prose-img:rounded-md lg:prose-img:rounded-lg"
+        class:list={[
+          '[&>:last-child]:mb-0',
+          { 'py-9': Astro.url.pathname !== '/' },
+        ]}
       >
         <slot />
       </main>
-      <hr class="my-12 border-slate-200 lg:my-14 dark:border-slate-700" />
       <Footer />
     </div>
 

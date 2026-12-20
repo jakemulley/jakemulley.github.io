@@ -1,28 +1,63 @@
 ---
+import { Image } from 'astro:assets';
+
+import profile from '../assets/profile.jpeg';
 import BlogPostList from '../components/BlogPostList.astro';
 import site from '../data/site.ts';
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout>
-  <article>
-    <header>
-      <h1 class="text-balance">👋 Hi, I’m {site.name}.</h1>
-    </header>
-    <p>
-      I’m <strong>{site.role}</strong> at{' '}
-      <a href={site.employer.url}>{site.employer.name}</a>.
-    </p>
-    <p>
-      My background spans cloud and platform engineering, software development,
-      and technical architecture. I have {site.yearsExperience} years’
-      experience across UK government, software-as-a-service companies, and
-      digital agencies.
-    </p>
-    <p>
-      <a href="/about/">Read more about me →</a>
-    </p>
-  </article>
-  <h2>📝 Blog posts</h2>
-  <BlogPostList />
+  <section
+    class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-7 gap-y-6 pt-9 pb-8 max-compact:gap-x-5 max-small:pt-7"
+    aria-labelledby="intro-heading"
+  >
+    <div class="col-start-2 row-start-1 min-w-0">
+      <h1
+        id="intro-heading"
+        class="mb-3 text-display max-compact:text-[34px] max-small:text-[30px]"
+      >
+        {site.name}
+      </h1>
+      <p class="m-0 text-ink max-small:text-sm/[1.65]">
+        <strong>{site.role}</strong> at{' '}
+        <a href={site.employer.url}>{site.employer.name}</a>.
+      </p>
+    </div>
+    <Image
+      src={profile}
+      width={112}
+      height={112}
+      densities={[1, 2]}
+      loading="eager"
+      fetchpriority="high"
+      class="col-start-1 row-start-1 size-28 rounded-full border border-rule object-cover max-compact:size-22"
+      alt="Jake Mulley smiling, wearing glasses and a pale shirt"
+    />
+    <div class="col-span-full max-w-[65ch]">
+      <p>
+        My background spans cloud and platform engineering, software
+        development, and technical architecture. I have {site.yearsExperience}{' '}
+        years’ experience across UK government, software-as-a-service companies,
+        and digital agencies.
+      </p>
+      <p class="mb-0 flex flex-wrap items-center gap-6 font-mono text-label">
+        <a href="/about/" class="inline-flex min-h-11 items-center">
+          About me
+        </a>
+        <a
+          href={`mailto:${site.email}`}
+          class="inline-flex min-h-11 items-center"
+        >
+          Email me
+        </a>
+      </p>
+    </div>
+  </section>
+  <section class="border-t border-rule py-6" aria-labelledby="blog-heading">
+    <h2 id="blog-heading" class="mt-0">
+      <span aria-hidden="true">📝</span> Blog posts
+    </h2>
+    <BlogPostList compact />
+  </section>
 </Layout>

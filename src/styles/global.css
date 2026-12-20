@@ -4,40 +4,108 @@
 
 @theme {
   --font-sans: system-ui, sans-serif;
-
-  --color-valencia-50: #f7cfd3;
-  --color-valencia-100: #f3bec3;
-  --color-valencia-200: #ed9ba3;
-  --color-valencia-300: #e77884;
-  --color-valencia-400: #e15664;
-  --color-valencia-500: #db3344;
-  --color-valencia-600: #b6202f;
-  --color-valencia-700: #861823;
-  --color-valencia-800: #560f16;
-  --color-valencia-900: #27070a;
-  --color-valencia-950: #0f0304;
-  --color-valencia: #db3344;
+  --font-mono:
+    ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono',
+    monospace;
+  --color-paper: #faf8f5;
+  --color-ink: #272727;
+  --color-body: #2d2c2a;
+  --color-quiet: #66615c;
+  --color-rule: #ddd7ce;
+  --color-accent: #955334;
+  --color-accent-hover: #6f381f;
+  --container-site: 47.5rem;
+  --breakpoint-small: 23.75rem;
+  --breakpoint-compact: 38.75rem;
+  --text-base--line-height: 1.65;
+  --text-page: clamp(1.75rem, 5vw, 2.25rem);
+  --text-page--line-height: 1.35;
+  --text-page--letter-spacing: -0.065em;
+  --text-display: 2.75rem;
+  --text-display--line-height: 1.15;
+  --text-section: 1.0625rem;
+  --text-section--line-height: 1.4;
+  --text-section--letter-spacing: -0.04em;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.5;
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
-  a:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-paper: #202123;
+      --color-ink: #f5f1ea;
+      --color-body: #eeebe5;
+      --color-quiet: #b6b0a8;
+      --color-rule: #454441;
+      --color-accent: #d9a47b;
+      --color-accent-hover: #f2c6a4;
+    }
   }
 
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+  body {
+    @apply bg-paper font-sans text-base text-body scheme-light-dark;
+  }
+
+  a {
+    @apply text-accent underline decoration-1 underline-offset-4 hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-mono font-medium text-balance text-ink;
+  }
+
+  h1 {
+    @apply mb-6 text-page font-semibold text-pretty wrap-anywhere;
+  }
+
+  h2 {
+    @apply mt-7 mb-4 text-section;
+  }
+
+  p {
+    @apply mb-4 max-w-[65ch] text-left text-pretty;
+  }
+
+  strong {
+    @apply font-medium text-ink;
+  }
+}
+
+@utility prose-copper {
+  --tw-prose-body: var(--color-body);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-lead: var(--color-body);
+  --tw-prose-links: var(--color-accent);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-counters: var(--color-quiet);
+  --tw-prose-bullets: var(--color-quiet);
+  --tw-prose-hr: var(--color-rule);
+  --tw-prose-quotes: var(--color-ink);
+  --tw-prose-quote-borders: var(--color-rule);
+  --tw-prose-captions: var(--color-quiet);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-pre-code: var(--color-body);
+  --tw-prose-pre-bg: var(--color-paper);
+  --tw-prose-th-borders: var(--color-rule);
+  --tw-prose-td-borders: var(--color-rule);
+  @apply max-w-none;
+
+  :where(h2, h3) {
+    @apply font-mono font-medium wrap-anywhere;
+  }
+
+  :where(a) {
+    @apply decoration-1 underline-offset-4 hover:text-accent-hover;
+  }
+
+  pre {
+    @apply border border-rule;
+  }
+
+  img {
+    @apply rounded-sm border border-rule;
   }
 }

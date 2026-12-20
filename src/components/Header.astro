@@ -1,7 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-
-import profile from '../assets/profile.jpeg';
 import site from '../data/site.ts';
 
 const pathname = Astro.url.pathname;
@@ -21,25 +18,21 @@ const links = [
 ];
 ---
 
-<header class="space-y-2">
-  <a href="/" class="inline-flex">
-    <Image
-      src={profile}
-      width={96}
-      height={96}
-      densities={[1, 2]}
-      loading="eager"
-      class="w-24 rounded-full"
-      alt=""
-    />
-    <span class="sr-only">{site.name}, home</span>
+<header class="flex items-center justify-between gap-6 border-b border-rule py-4">
+  <a
+    href="/"
+    class="py-1.5 pr-1 font-mono text-[22px]/none font-medium tracking-[-0.07em] text-ink no-underline hover:text-accent-hover"
+    aria-label={`${site.name}, home`}
+  >
+    jm.
   </a>
   <nav aria-label="Primary">
-    <ul class="flex space-x-2">
+    <ul class="flex items-center gap-6 max-small:gap-5">
       {links.map((link) => (
         <li>
           <a
             href={link.url}
+            class="inline-flex min-h-11 items-center font-mono text-label text-quiet no-underline hover:text-accent-hover hover:underline hover:decoration-accent aria-[current]:text-ink aria-[current]:underline aria-[current]:decoration-accent aria-[current]:underline-offset-7"
             aria-current={
               pathname === link.url
                 ? 'page'
@@ -47,7 +40,6 @@ const links = [
                   ? 'location'
                   : undefined
             }
-            class="inline-flex min-h-11 items-center border-2 border-transparent px-2 py-2 font-medium text-slate-900 underline decoration-valencia-500 decoration-2 underline-offset-2 hover:border-valencia-500 hover:bg-valencia-500 hover:text-white aria-[current]:decoration-4 dark:text-white"
           >
             {link.title}
           </a>
