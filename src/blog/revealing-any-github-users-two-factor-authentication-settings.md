@@ -8,7 +8,7 @@ _This vulnerability was responsibly disclosed via [GitHub's bug bounty program](
 
 ## Summary
 
-You could reveal whether or not any GitHub user has two-factor authentication on or off without relying on end-user interaction.
+You could determine whether any GitHub user had two-factor authentication enabled without relying on end-user interaction.
 
 This vulnerability was found through the GitHub Enterprise administration panel.
 
@@ -16,9 +16,9 @@ This vulnerability was found through the GitHub Enterprise administration panel.
 
 GitHub Enterprise, similar to a GitHub organisation, allows you to enforce 2FA for all members and outside collaborators.
 
-If you've had a GitHub Enterprise account for a long time and you want to enforce 2FA, you are likely to want to find out which users _don't_ currently have 2FA enabled. This allows you to reach out to team members, and ask them to enable 2FA before you enforce it organisation or Enterprise wide, so you don't break their workflow. For example, the user might be using old-fashioned username and passwords for authentication on the command line, rather than a personal access token.
+If you've had a GitHub Enterprise account for a long time and you want to enforce 2FA, you are likely to want to find out which users _don't_ currently have 2FA enabled. This allows you to reach out to team members and ask them to enable 2FA before you enforce it across the organisation or Enterprise, so you don't break their workflow. For example, the user might be using an old-fashioned username and password for authentication on the command line, rather than a personal access token.
 
-GitHub helps you do this by showing each organisation members 2FA status, like this:
+GitHub helps you do this by showing each organisation member's 2FA status, like this:
 
 <div class="max-w-[260.5px]">
 
@@ -34,7 +34,7 @@ The URL of this page is:
 https://github.com/enterprises/${enterpriseSlug}/outside_collaborator/${githubUsername}
 ```
 
-This vulnerability lets you change `${githubUsername}` to any GitHub user to reveal their 2FA position. For example, the URL for _Fake Enterprise_ with a outside collaborator _jakemulley_ would be:
+This vulnerability let you change `${githubUsername}` to any GitHub user to reveal their 2FA status. For example, the URL for _Fake Enterprise_ with an outside collaborator _jakemulley_ would be:
 
 ```bash
 https://github.com/enterprises/fake-enterprise/outside_collaborator/jakemulley
@@ -65,9 +65,9 @@ This was resolved rather quickly - from report to resolution, it was 6 days. Tha
 
 This was my first time reporting a vulnerability via HackerOne. I'm not a cyber-security expert, and I had no idea what [CVSS](https://en.wikipedia.org/wiki/Common_Vulnerability_Scoring_System) score I should have used for this. I didn't even know what weakness it really was. I initially disclosed it as severity: Low, and weakness: Information Disclosure.
 
-After validating the vulnerability, GitHub proactively changed the severity to Medium, and the weakness to Missing Function Level Access Control.
+After validating the vulnerability, GitHub proactively changed the severity to Medium and the weakness to Missing Function Level Access Control.
 
-GitHub's process for assessing vulnerabilities is thorough, to help them determine the appropriate bounty, the severity and the weakness:
+GitHub's process for assessing vulnerabilities is thorough to help them determine the appropriate bounty, the severity and the weakness:
 
 - they require _at least_ two GitHub security engineers to agree on the severity **and** the bounty amount
 - they use several factors to do it, including, but not limited to:
@@ -75,7 +75,7 @@ GitHub's process for assessing vulnerabilities is thorough, to help them determi
   - how simple or complex the vulnerability is to exploit
   - percentage of impacted users and systems
 
-This gave me the confidence that actually - if I had got it wrong (which I did), they'd help rectify the severity and weakness... and the bounty amount 🤑.
+This reassured me that if I had got it wrong (which I did), they'd help rectify the severity, weakness and bounty amount 🤑.
 
 ## Outcome
 
