@@ -28,14 +28,14 @@
     "@astrojs/sitemap": "3.7.8",
     "@tailwindcss/typography": "0.5.20",
     "@tailwindcss/vite": "4.3.5",
-    "astro": "7.5.2",
+    "astro": "7.5.4",
     "tailwindcss": "4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@types/node": "26.6.12",
     "favicons": "7.3.1",
-    "oxfmt": "0.83.0",
+    "oxfmt": "0.85.0",
     "typescript": "6.0.3"
   },
   "overrides": {
